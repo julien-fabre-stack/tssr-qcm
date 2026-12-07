@@ -1,7 +1,7 @@
 // Réseau d'abord (les nouvelles questions arrivent dès qu'on est en ligne),
 // cache en secours (l'appli marche hors connexion).
-const CACHE = 'qcm-tssr-v1';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'questions.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon.png', 'apple-touch-icon.png'];
+const CACHE = 'qcm-tssr-v2';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'questions.json', 'suivi.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

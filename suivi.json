@@ -1,0 +1,73 @@
+{
+  "maj": "07/12/2026",
+  "note": "Tour complet en guidé, puis autonomie à partir de janvier. Un drill est validé après 2 réussites solo de suite, sans aide, dans le temps cible.",
+  "tour": [
+    {"phase": "Windows / Active Directory", "items": [
+      {"id": "A1", "titre": "Serveur WS2022, nouvelle forêt AD", "statut": "fait", "date": "19/11/2026", "mode": "solo 1/2"},
+      {"id": "A2", "titre": "Six étendues DHCP", "statut": "fait", "date": "20/11/2026", "mode": "guidé"},
+      {"id": "A3", "titre": "Compte, groupe, partage NTFS, accès et refus", "statut": "fait", "date": "23/11/2026", "mode": "guidé"},
+      {"id": "A4", "titre": "GPO de mappage de lecteur", "statut": "fait", "date": "27/11/2026", "mode": "guidé"},
+      {"id": "A5", "titre": "GPO script au démarrage (retour en DHCP)", "statut": "fait", "date": "29/11/2026", "mode": "guidé"},
+      {"id": "A6", "titre": "Enregistrement DNS, accès par le nom", "statut": "fait", "date": "30/11/2026", "mode": "guidé"},
+      {"id": "A7", "titre": "Jonction d'un poste au domaine", "statut": "fait", "date": "30/11/2026", "mode": "guidé"}
+    ]},
+    {"phase": "Linux", "items": [
+      {"id": "B0", "titre": "La carte du terrain Linux", "statut": "fait", "date": "07/12/2026", "mode": "guidé"},
+      {"id": "B1", "titre": "Debian sans interface : IP, nom, sudo, SSH", "statut": "fait", "date": "01/12/2026", "mode": "guidé"},
+      {"id": "B2", "titre": "Utilisateurs, groupes, droits, ACL", "statut": "fait", "date": "03/12/2026", "mode": "guidé"},
+      {"id": "B3", "titre": "Installation de GLPI (LAMP)", "statut": "fait", "date": "06/12/2026", "mode": "guidé"},
+      {"id": "B4", "titre": "Service web en panne", "statut": "fait", "date": "07/12/2026", "mode": "guidé"},
+      {"id": "B5", "titre": "Export de base par cron", "statut": "a_faire", "ordre": 1},
+      {"id": "B6", "titre": "Authentification AD dans GLPI", "statut": "a_faire", "ordre": 2},
+      {"id": "B7", "titre": "Installation de Wiki.js", "statut": "a_faire", "ordre": 3},
+      {"id": "B8", "titre": "Authentification AD dans Wiki.js", "statut": "a_faire", "ordre": 4},
+      {"id": "B9", "titre": "RAM d'une VM + révision du QCM Linux", "statut": "a_faire", "ordre": 5}
+    ]},
+    {"phase": "Réseau", "items": [
+      {"id": "C1", "titre": "Calcul IP / VLSM (10 min par séance)", "statut": "a_faire", "ordre": 0},
+      {"id": "C2", "titre": "VLAN et trunk", "statut": "a_faire", "ordre": 6},
+      {"id": "C3", "titre": "Routage inter-VLAN + relais DHCP", "statut": "a_faire", "ordre": 7},
+      {"id": "C4", "titre": "Sauvegarde de config vers FTP", "statut": "a_faire", "ordre": 8},
+      {"id": "C5", "titre": "Port-security", "statut": "a_faire", "ordre": 9},
+      {"id": "C6", "titre": "Incident « mauvais VLAN » (client joué)", "statut": "a_faire", "ordre": 10},
+      {"id": "C7", "titre": "Incident réseau couche par couche (client joué)", "statut": "a_faire", "ordre": 11},
+      {"id": "C8", "titre": "Wi-Fi WPA2", "statut": "a_faire", "ordre": 12},
+      {"id": "C9", "titre": "Portail captif pfSense", "statut": "a_faire", "ordre": 13}
+    ]},
+    {"phase": "Scripts et IA", "items": [
+      {"id": "D1", "titre": "Script CSV → comptes AD", "statut": "a_faire", "ordre": 14},
+      {"id": "D2", "titre": "Corriger un script Bash avec une IA", "statut": "a_faire", "ordre": 15},
+      {"id": "D3", "titre": "Corriger un script PowerShell avec une IA", "statut": "a_faire", "ordre": 16},
+      {"id": "D4", "titre": "Expliquer un script inconnu", "statut": "a_faire", "ordre": 17},
+      {"id": "D5", "titre": "Améliorer un script avec une IA", "statut": "a_faire", "ordre": 17}
+    ]},
+    {"phase": "Support et oral", "items": [
+      {"id": "E1", "titre": "Qualifier un appel + ticket", "statut": "a_faire", "ordre": 18},
+      {"id": "E2", "titre": "Message à l'utilisateur", "statut": "a_faire", "ordre": 18},
+      {"id": "E3", "titre": "Note d'escalade", "statut": "a_faire", "ordre": 19},
+      {"id": "E4", "titre": "Reste à faire et transmission", "statut": "a_faire", "ordre": 19}
+    ]},
+    {"phase": "Exploitation", "items": [
+      {"id": "F1", "titre": "Restaurer un fichier depuis une sauvegarde", "statut": "a_faire", "ordre": 20},
+      {"id": "F4", "titre": "Départ d'un salarié", "statut": "a_faire", "ordre": 20},
+      {"id": "F2", "titre": "WSUS : approuver et prouver l'installation", "statut": "a_faire", "ordre": 21},
+      {"id": "F3", "titre": "Supervision : alerte de disponibilité", "statut": "a_faire", "ordre": 21}
+    ]},
+    {"phase": "Théorie", "items": [
+      {"id": "G1", "titre": "Test blanc n° 1", "statut": "a_faire", "ordre": 22},
+      {"id": "G2", "titre": "Test blanc n° 2", "statut": "a_faire", "ordre": 23},
+      {"id": "G3", "titre": "Variantes CP7, CP9, CP10", "statut": "a_faire", "ordre": 24}
+    ]}
+  ],
+  "autonomie": [
+    {"id": "R-A3", "titre": "Retour de A3 en solo", "statut": "a_faire"},
+    {"id": "R-A127", "titre": "A1 + A2 + A7 depuis zéro", "statut": "a_faire"},
+    {"id": "R-B123", "titre": "B1, B2, B3 en solo", "statut": "a_faire"},
+    {"id": "ECF-1", "titre": "Bloc ECF : A1 + A2 + A7 chronométré (1 h 15)", "statut": "a_faire"},
+    {"id": "ECF-2", "titre": "Bloc ECF : application Debian + authentification AD (2 h)", "statut": "a_faire"},
+    {"id": "ECF-3", "titre": "Bloc ECF : Packet Tracer complet (1 h 30)", "statut": "a_faire"},
+    {"id": "ECF-4", "titre": "Bloc ECF : D1 + B5 + A5 (1 h 30)", "statut": "a_faire"},
+    {"id": "H1", "titre": "Épreuve blanche MSP (4 h 45)", "statut": "a_faire"},
+    {"id": "ECF", "titre": "ECF réel (seul)", "statut": "a_faire"}
+  ]
+}

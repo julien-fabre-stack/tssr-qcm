@@ -87,3 +87,24 @@
   footer b{color:var(--teal);}
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
   button:focus-visible, .chip:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+
+  /* ---- feuille de suivi du plan ---- */
+  .sv-main{justify-content:flex-start;}
+  .sv-phase{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; gap:6px;}
+  .sv-phase-head{display:flex; justify-content:space-between; align-items:center; font-family:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,monospace; font-weight:700; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--amber); padding-bottom:4px;}
+  .sv-count{color:var(--text-muted);}
+  .sv-bar{display:flex; flex-direction:column; gap:6px; padding:2px 0 4px 0;}
+  .sv-next{font-size:14px; color:var(--text-muted); line-height:1.5;}
+  .sv-next b{color:var(--teal);}
+  .sv-item{display:flex; align-items:center; gap:10px; padding:8px 4px; border-top:1px solid var(--line);}
+  .sv-check{flex:0 0 auto; width:20px; text-align:center; color:var(--text-muted); font-weight:700;}
+  .sv-item.done .sv-check{color:var(--teal);}
+  .sv-id{flex:0 0 auto; font-family:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,monospace; font-size:11px; font-weight:700; color:var(--text); background:var(--surface-3); padding:3px 7px; border-radius:6px; min-width:38px; text-align:center;}
+  .sv-item.done .sv-id{background:var(--teal-dim); color:var(--teal);}
+  .sv-body{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .sv-title{font-size:14px; line-height:1.35;}
+  .sv-item:not(.done) .sv-title{color:var(--text-muted);}
+  .sv-meta{font-family:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,monospace; font-size:10px; letter-spacing:0.04em; color:var(--text-muted);}
+  .sv-qcm{flex:0 0 auto; font-family:ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,monospace; font-size:10px; color:var(--amber); border:1px solid var(--amber-dim); border-radius:999px; padding:3px 8px;}
+  .sv-qcm.ok{color:var(--teal); border-color:var(--teal-dim);}
+  .sv-note{font-size:12px; color:var(--text-muted); line-height:1.5; text-align:center; padding:4px 8px;}

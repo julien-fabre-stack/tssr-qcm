@@ -3,6 +3,8 @@ const EMBED = {};
 const STORE_KEY = 'tssr_qcm_state';
 
 let DRILLS = ['Tout'], CPS = ['Tout'];
+let SUIVI = null;          // feuille de suivi du plan (suivi.json)
+let view = 'qcm';          // 'qcm' | 'suivi'
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -110,7 +112,73 @@ function runScore(){
   return {done: done.length, good};
 }
 
+// ---- feuille de suivi du plan ----
+function showSuivi(){ view='suivi'; render(); window.scrollTo(0,0); }
+function showQcm(){ view='qcm'; render(); window.scrollTo(0,0); }
+
+function suiviBar(done, tot){
+  const pct = tot ? Math.round(100*done/tot) : 0;
+  return `<div class="sv-bar"><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="score-line"><span>${done}/${tot} faits</span><span><b>${pct}%</b></span></div></div>`;
+}
+function suiviItem(it){
+  const fait = it.statut==='fait';
+  const qs = QCM.filter(q=> q.drill===it.id);
+  let qcm = '';
+  if(qs.length){
+    const m = mastery(qs);
+    const seen = qs.some(q=> state.stats[q.id]);
+    qcm = `<span class="sv-qcm ${seen && m.pct>=90?'ok':''}">QCM ${seen?(m.pct+'%'):'—'}</span>`;
+  }
+  const meta = fait ? `${esc(it.date||'')}${it.mode?(' · '+esc(it.mode)):''}` : (it.ordre ? `séance ${it.ordre}` : (it.ordre===0 ? 'chaque séance' : 'à faire'));
+  return `<div class="sv-item ${fait?'done':''}">
+    <span class="sv-check">${fait?'✓':'○'}</span>
+    <span class="sv-id">${esc(it.id)}</span>
+    <span class="sv-body"><span class="sv-title">${esc(it.titre)}</span><span class="sv-meta">${meta}</span></span>
+    ${qcm}
+  </div>`;
+}
+function renderSuivi(){
+  const root=document.getElementById('root');
+  const head = `
+    <header>
+      <div class="brand"><b>TSSR</b> · Suivi du plan</div>
+      <div class="head-right"><button class="icon-btn" id="btn-quiz" title="Revenir au QCM">◀ QCM</button></div>
+    </header>`;
+  if(!SUIVI){
+    root.innerHTML = head + `<main><div class="empty"><div class="big">Suivi introuvable</div><div class="small">Ouvre l'appli une première fois avec une connexion.</div></div></main>`;
+    document.getElementById('btn-quiz').addEventListener('click', showQcm);
+    return;
+  }
+  const items = SUIVI.tour.flatMap(p=> p.items);
+  const done = items.filter(i=> i.statut==='fait').length;
+  const next = items.filter(i=> i.statut!=='fait' && i.ordre>0).sort((a,b)=> a.ordre-b.ordre)[0];
+  const auto = SUIVI.autonomie || [];
+  const autoDone = auto.filter(i=> i.statut==='fait').length;
+  const phases = SUIVI.tour.map(p=>{
+    const d = p.items.filter(i=> i.statut==='fait').length;
+    return `<section class="sv-phase"><div class="sv-phase-head"><span>${esc(p.phase)}</span><span class="sv-count">${d}/${p.items.length}</span></div>${p.items.map(suiviItem).join('')}</section>`;
+  }).join('');
+  root.innerHTML = head + `
+    <main class="sv-main">
+      <section class="sv-phase">
+        <div class="sv-phase-head"><span>Tour en guidé</span><span class="sv-count">${done}/${items.length}</span></div>
+        ${suiviBar(done, items.length)}
+        ${next?`<div class="sv-next">Prochain : <b>${esc(next.id)}</b> ${esc(next.titre)}</div>`:''}
+      </section>
+      ${phases}
+      <section class="sv-phase">
+        <div class="sv-phase-head"><span>Autonomie (à partir de janvier)</span><span class="sv-count">${autoDone}/${auto.length}</span></div>
+        ${suiviBar(autoDone, auto.length)}
+        ${auto.map(suiviItem).join('')}
+      </section>
+      <div class="sv-note">${esc(SUIVI.note||'')}</div>
+    </main>
+    <footer>Mis à jour le ${esc(SUIVI.maj||'')}</footer>`;
+  document.getElementById('btn-quiz').addEventListener('click', showQcm);
+}
+
 function render(){
+  if(view==='suivi'){ renderSuivi(); return; }
   const root=document.getElementById('root');
   const cats = axis==='drill' ? DRILLS : CPS;
   const chipsHtml = cats.map(c=>{
@@ -127,6 +195,7 @@ function render(){
     <header>
       <div class="brand"><b>TSSR</b> · QCM</div>
       <div class="head-right">
+        <button class="icon-btn" id="btn-suivi" title="Suivi du plan : fait et restant à faire">📋</button>
         <button class="icon-btn ${onlyErrors?'on':''}" id="btn-errors" title="Ne rejouer que les questions ratées au dernier passage">✗ ${nErr}</button>
         <button class="icon-btn ${onlyCommented?'on-amber':''}" id="btn-commented" title="N'afficher que les questions commentées">💬${nCom?(' '+nCom):''}</button>
         <button class="icon-btn" id="btn-export" title="Sauvegarder ma progression (fichier .json)">⬇</button>
@@ -229,7 +298,13 @@ function bind(){
   document.getElementById('btn-export').addEventListener('click', exportHtml);
   document.getElementById('btn-import').addEventListener('click', importState);
   document.getElementById('btn-shuffle').addEventListener('click', restart);
+  document.getElementById('btn-suivi').addEventListener('click', showSuivi);
 }
+
+fetch('suivi.json', {cache:'no-cache'})
+  .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data=>{ SUIVI = data; if(view==='suivi') render(); })
+  .catch(()=>{});
 
 fetch('questions.json', {cache:'no-cache'})
   .then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
