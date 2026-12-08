@@ -4,20 +4,20 @@
   "tour": [
     {"phase": "Windows / Active Directory", "items": [
       {"id": "A1", "titre": "Serveur WS2022, nouvelle forêt AD", "statut": "fait", "date": "19/11/2026", "mode": "solo 1/2", "fiche": "fiches/A1.pdf"},
-      {"id": "A2", "titre": "Six étendues DHCP", "statut": "fait", "date": "20/11/2026", "mode": "guidé"},
-      {"id": "A3", "titre": "Compte, groupe, partage NTFS, accès et refus", "statut": "fait", "date": "23/11/2026", "mode": "guidé"},
-      {"id": "A4", "titre": "GPO de mappage de lecteur", "statut": "fait", "date": "27/11/2026", "mode": "guidé"},
-      {"id": "A5", "titre": "GPO script au démarrage (retour en DHCP)", "statut": "fait", "date": "29/11/2026", "mode": "guidé"},
-      {"id": "A6", "titre": "Enregistrement DNS, accès par le nom", "statut": "fait", "date": "30/11/2026", "mode": "guidé"},
-      {"id": "A7", "titre": "Jonction d'un poste au domaine", "statut": "fait", "date": "30/11/2026", "mode": "guidé"}
+      {"id": "A2", "titre": "Six étendues DHCP", "statut": "fait", "date": "20/11/2026", "mode": "guidé", "fiche": "fiches/A2.pdf"},
+      {"id": "A3", "titre": "Compte, groupe, partage NTFS, accès et refus", "statut": "fait", "date": "23/11/2026", "mode": "guidé", "fiche": "fiches/A3.pdf"},
+      {"id": "A4", "titre": "GPO de mappage de lecteur", "statut": "fait", "date": "27/11/2026", "mode": "guidé", "fiche": "fiches/A4.pdf"},
+      {"id": "A5", "titre": "GPO script au démarrage (retour en DHCP)", "statut": "fait", "date": "29/11/2026", "mode": "guidé", "fiche": "fiches/A5.pdf"},
+      {"id": "A6", "titre": "Enregistrement DNS, accès par le nom", "statut": "fait", "date": "30/11/2026", "mode": "guidé", "fiche": "fiches/A6.pdf"},
+      {"id": "A7", "titre": "Jonction d'un poste au domaine", "statut": "fait", "date": "30/11/2026", "mode": "guidé", "fiche": "fiches/A7.pdf"}
     ]},
     {"phase": "Linux", "items": [
       {"id": "B0", "titre": "La carte du terrain Linux", "statut": "fait", "date": "07/12/2026", "mode": "guidé"},
-      {"id": "B1", "titre": "Debian sans interface : IP, nom, sudo, SSH", "statut": "fait", "date": "01/12/2026", "mode": "guidé"},
-      {"id": "B2", "titre": "Utilisateurs, groupes, droits, ACL", "statut": "fait", "date": "03/12/2026", "mode": "guidé"},
-      {"id": "B3", "titre": "Installation de GLPI (LAMP)", "statut": "fait", "date": "06/12/2026", "mode": "guidé"},
-      {"id": "B4", "titre": "Service web en panne", "statut": "fait", "date": "07/12/2026", "mode": "guidé"},
-      {"id": "B5", "titre": "Export de base par cron", "statut": "fait", "date": "08/12/2026", "mode": "guidé"},
+      {"id": "B1", "titre": "Debian sans interface : IP, nom, sudo, SSH", "statut": "fait", "date": "01/12/2026", "mode": "guidé", "fiche": "fiches/B1.pdf"},
+      {"id": "B2", "titre": "Utilisateurs, groupes, droits, ACL", "statut": "fait", "date": "03/12/2026", "mode": "guidé", "fiche": "fiches/B2.pdf"},
+      {"id": "B3", "titre": "Installation de GLPI (LAMP)", "statut": "fait", "date": "06/12/2026", "mode": "guidé", "fiche": "fiches/B3.pdf"},
+      {"id": "B4", "titre": "Service web en panne", "statut": "fait", "date": "07/12/2026", "mode": "guidé", "fiche": "fiches/B4.pdf"},
+      {"id": "B5", "titre": "Export de base par cron", "statut": "fait", "date": "08/12/2026", "mode": "guidé", "fiche": "fiches/B5.pdf"},
       {"id": "B6", "titre": "Authentification AD dans GLPI", "statut": "a_faire", "ordre": 2},
       {"id": "B7", "titre": "Installation de Wiki.js", "statut": "a_faire", "ordre": 3},
       {"id": "B8", "titre": "Authentification AD dans Wiki.js", "statut": "a_faire", "ordre": 4},
