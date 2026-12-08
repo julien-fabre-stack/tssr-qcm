@@ -13,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 1. Construire le site et le déposer comme artefact
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les questions
+        run: python3 -c "import json; q=json.load(open('questions.json')); assert all(len(x['a'])==4 and x['ok']==0 for x in q); print(len(q),'questions')"
+      - name: Vérifier le suivi
+        run: python3 -c "import json,os; s=json.load(open('suivi.json')); items=[i for p in s['tour'] for i in p['items']]; assert all(i['statut'] in ('fait','a_faire') for i in items); assert all(os.path.isfile(i['fiche']) for i in items if 'fiche' in i); print('suivi OK')"
+      - name: Préparer le site
+        run: mkdir site && cp index.html style.css app.js sw.js questions.json suivi.json manifest.webmanifest *.png site/ && cp -r fiches site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  # 2. Publier, dans un job séparé : l'artefact est déjà enregistré quand il démarre
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -22,15 +39,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Vérifier les questions
-        run: python3 -c "import json; q=json.load(open('questions.json')); assert all(len(x['a'])==4 and x['ok']==0 for x in q); print(len(q),'questions')"
-      - name: Vérifier le suivi
-        run: python3 -c "import json; s=json.load(open('suivi.json')); assert all(i['statut'] in ('fait','a_faire') for p in s['tour'] for i in p['items']); print('suivi OK')"
-      - name: Préparer le site
-        run: mkdir site && cp index.html style.css app.js sw.js questions.json suivi.json manifest.webmanifest *.png site/ && cp -r fiches site/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
