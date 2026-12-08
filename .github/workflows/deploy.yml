@@ -28,7 +28,7 @@ jobs:
       - name: Vérifier le suivi
         run: python3 -c "import json; s=json.load(open('suivi.json')); assert all(i['statut'] in ('fait','a_faire') for p in s['tour'] for i in p['items']); print('suivi OK')"
       - name: Préparer le site
-        run: mkdir site && cp index.html style.css app.js sw.js questions.json suivi.json manifest.webmanifest *.png site/
+        run: mkdir site && cp index.html style.css app.js sw.js questions.json suivi.json manifest.webmanifest *.png site/ && cp -r fiches site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

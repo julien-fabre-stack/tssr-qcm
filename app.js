@@ -41,30 +41,6 @@ function mastery(list){
   return {good, tot, pct: Math.round(100*good/tot)};
 }
 
-function exportHtml(){
-  const blob = new Blob([JSON.stringify(state,null,1)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'qcm_tssr_progression_'+new Date().toISOString().slice(0,10)+'.json';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url), 3000);
-}
-function importState(){
-  const inp = document.createElement('input');
-  inp.type = 'file'; inp.accept = 'application/json,.json';
-  inp.onchange = ()=>{
-    const f = inp.files && inp.files[0]; if(!f) return;
-    f.text().then(txt=>{
-      try{
-        const s = JSON.parse(txt);
-        state = {stats: Object.assign({}, state.stats, s.stats||{}), comments: Object.assign({}, state.comments, s.comments||{})};
-        persist(); buildDeck(); render();
-      }catch(e){ alert('Fichier de progression illisible.'); }
-    });
-  };
-  inp.click();
-}
-
 // ---- session en cours ----
 let axis='drill';          // 'drill' | 'cp'
 let filter='Tout';
@@ -129,12 +105,13 @@ function suiviItem(it){
     const seen = qs.some(q=> state.stats[q.id]);
     qcm = `<span class="sv-qcm ${seen && m.pct>=90?'ok':''}">QCM ${seen?(m.pct+'%'):'—'}</span>`;
   }
+  const fiche = it.fiche ? `<a class="sv-fiche" href="${esc(it.fiche)}" target="_blank" rel="noopener" title="Fiche réflexe ${esc(it.id)} (PDF)">📄</a>` : '';
   const meta = fait ? `${esc(it.date||'')}${it.mode?(' · '+esc(it.mode)):''}` : (it.ordre ? `séance ${it.ordre}` : (it.ordre===0 ? 'chaque séance' : 'à faire'));
   return `<div class="sv-item ${fait?'done':''}">
     <span class="sv-check">${fait?'✓':'○'}</span>
     <span class="sv-id">${esc(it.id)}</span>
     <span class="sv-body"><span class="sv-title">${esc(it.titre)}</span><span class="sv-meta">${meta}</span></span>
-    ${qcm}
+    ${fiche}${qcm}
   </div>`;
 }
 function renderSuivi(){
@@ -198,8 +175,6 @@ function render(){
         <button class="icon-btn" id="btn-suivi" title="Suivi du plan : fait et restant à faire">📋</button>
         <button class="icon-btn ${onlyErrors?'on':''}" id="btn-errors" title="Ne rejouer que les questions ratées au dernier passage">✗ ${nErr}</button>
         <button class="icon-btn ${onlyCommented?'on-amber':''}" id="btn-commented" title="N'afficher que les questions commentées">💬${nCom?(' '+nCom):''}</button>
-        <button class="icon-btn" id="btn-export" title="Sauvegarder ma progression (fichier .json)">⬇</button>
-        <button class="icon-btn" id="btn-import" title="Restaurer une progression sauvegardée">⬆</button>
         <button class="icon-btn" id="btn-shuffle" title="Recommencer et mélanger">⟳</button>
       </div>
     </header>
@@ -295,8 +270,6 @@ function bind(){
   document.querySelectorAll('.chip').forEach(ch=> ch.addEventListener('click', ()=> setFilter(ch.dataset.cat)));
   document.getElementById('btn-errors').addEventListener('click', toggleErrors);
   document.getElementById('btn-commented').addEventListener('click', toggleCommented);
-  document.getElementById('btn-export').addEventListener('click', exportHtml);
-  document.getElementById('btn-import').addEventListener('click', importState);
   document.getElementById('btn-shuffle').addEventListener('click', restart);
   document.getElementById('btn-suivi').addEventListener('click', showSuivi);
 }

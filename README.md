@@ -4,7 +4,8 @@ PWA de révision du Graduate TSSR : QCM par drill et par compétence, sur télé
 
 - Questions génériques, sans aucune valeur d'un lab ni secret : `questions.json`.
 - Feuille de suivi du plan (bouton 📋) : drills faits et restant à faire, `suivi.json` (titres et dates seulement).
-- Progression et commentaires gardés sur l'appareil ; sauvegarde et restauration en `.json` (⬇ / ⬆).
+- Progression et commentaires gardés sur l'appareil.
+- Fiches réflexes en PDF (`fiches/`), ouvertes depuis le suivi du plan (icône 📄) ; génériques, sans valeur du lab.
 - Aucune requête vers un autre site que le sien (politique de sécurité du navigateur).
 - Déploiement par GitHub Actions vers GitHub Pages à chaque push sur `main`.
 

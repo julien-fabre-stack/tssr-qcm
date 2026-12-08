@@ -1,9 +1,9 @@
 {
-  "maj": "07/12/2026",
+  "maj": "08/12/2026",
   "note": "Tour complet en guidé, puis autonomie à partir de janvier. Un drill est validé après 2 réussites solo de suite, sans aide, dans le temps cible.",
   "tour": [
     {"phase": "Windows / Active Directory", "items": [
-      {"id": "A1", "titre": "Serveur WS2022, nouvelle forêt AD", "statut": "fait", "date": "19/11/2026", "mode": "solo 1/2"},
+      {"id": "A1", "titre": "Serveur WS2022, nouvelle forêt AD", "statut": "fait", "date": "19/11/2026", "mode": "solo 1/2", "fiche": "fiches/A1.pdf"},
       {"id": "A2", "titre": "Six étendues DHCP", "statut": "fait", "date": "20/11/2026", "mode": "guidé"},
       {"id": "A3", "titre": "Compte, groupe, partage NTFS, accès et refus", "statut": "fait", "date": "23/11/2026", "mode": "guidé"},
       {"id": "A4", "titre": "GPO de mappage de lecteur", "statut": "fait", "date": "27/11/2026", "mode": "guidé"},
@@ -17,7 +17,7 @@
       {"id": "B2", "titre": "Utilisateurs, groupes, droits, ACL", "statut": "fait", "date": "03/12/2026", "mode": "guidé"},
       {"id": "B3", "titre": "Installation de GLPI (LAMP)", "statut": "fait", "date": "06/12/2026", "mode": "guidé"},
       {"id": "B4", "titre": "Service web en panne", "statut": "fait", "date": "07/12/2026", "mode": "guidé"},
-      {"id": "B5", "titre": "Export de base par cron", "statut": "a_faire", "ordre": 1},
+      {"id": "B5", "titre": "Export de base par cron", "statut": "fait", "date": "08/12/2026", "mode": "guidé"},
       {"id": "B6", "titre": "Authentification AD dans GLPI", "statut": "a_faire", "ordre": 2},
       {"id": "B7", "titre": "Installation de Wiki.js", "statut": "a_faire", "ordre": 3},
       {"id": "B8", "titre": "Authentification AD dans Wiki.js", "statut": "a_faire", "ordre": 4},
