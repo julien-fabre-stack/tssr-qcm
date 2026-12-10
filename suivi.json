@@ -1,5 +1,5 @@
 {
-  "maj": "08/12/2026",
+  "maj": "10/12/2026",
   "note": "Tour complet en guidé, puis autonomie à partir de janvier. Un drill est validé après 2 réussites solo de suite, sans aide, dans le temps cible.",
   "tour": [
     {"phase": "Windows / Active Directory", "items": [
@@ -18,7 +18,7 @@
       {"id": "B3", "titre": "Installation de GLPI (LAMP)", "statut": "fait", "date": "06/12/2026", "mode": "guidé", "fiche": "fiches/B3.pdf"},
       {"id": "B4", "titre": "Service web en panne", "statut": "fait", "date": "07/12/2026", "mode": "guidé", "fiche": "fiches/B4.pdf"},
       {"id": "B5", "titre": "Export de base par cron", "statut": "fait", "date": "08/12/2026", "mode": "guidé", "fiche": "fiches/B5.pdf"},
-      {"id": "B6", "titre": "Authentification AD dans GLPI", "statut": "a_faire", "ordre": 2},
+      {"id": "B6", "titre": "Authentification AD dans GLPI", "statut": "fait", "date": "10/12/2026", "mode": "guidé", "fiche": "fiches/B6.pdf"},
       {"id": "B7", "titre": "Installation de Wiki.js", "statut": "a_faire", "ordre": 3},
       {"id": "B8", "titre": "Authentification AD dans Wiki.js", "statut": "a_faire", "ordre": 4},
       {"id": "B9", "titre": "RAM d'une VM + révision du QCM Linux", "statut": "a_faire", "ordre": 5}
