@@ -1,5 +1,5 @@
 {
-  "maj": "12/12/2026",
+  "maj": "13/12/2026",
   "note": "Tour complet en guidé, puis autonomie à partir de janvier. Un drill est validé après 2 réussites solo de suite, sans aide, dans le temps cible.",
   "tour": [
     {"phase": "Windows / Active Directory", "items": [
@@ -20,7 +20,7 @@
       {"id": "B5", "titre": "Export de base par cron", "statut": "fait", "date": "08/12/2026", "mode": "guidé", "fiche": "fiches/B5.pdf"},
       {"id": "B6", "titre": "Authentification AD dans GLPI", "statut": "fait", "date": "11/12/2026", "mode": "guidé", "fiche": "fiches/B6.pdf"},
       {"id": "B7", "titre": "Installation de Wiki.js", "statut": "fait", "date": "12/12/2026", "mode": "guidé + solo (1 aide)", "fiche": "fiches/B7.pdf"},
-      {"id": "B8", "titre": "Authentification AD dans Wiki.js", "statut": "a_faire", "ordre": 4},
+      {"id": "B8", "titre": "Authentification AD dans Wiki.js", "statut": "fait", "date": "13/12/2026", "mode": "guidé", "fiche": "fiches/B8.pdf"},
       {"id": "B9", "titre": "RAM d'une VM + révision du QCM Linux", "statut": "a_faire", "ordre": 5}
     ]},
     {"phase": "Réseau", "items": [
