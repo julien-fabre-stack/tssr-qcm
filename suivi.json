@@ -1,5 +1,5 @@
 {
-  "maj": "14/12/2026",
+  "maj": "28/12/2026",
   "note": "Tour complet en guidé, puis autonomie à partir de janvier. Un drill est validé après 2 réussites solo de suite, sans aide, dans le temps cible.",
   "tour": [
     {"phase": "Windows / Active Directory", "items": [
@@ -25,7 +25,7 @@
     ]},
     {"phase": "Réseau", "items": [
       {"id": "C1", "titre": "Calcul IP / VLSM (10 min par séance)", "statut": "a_faire", "ordre": 0},
-      {"id": "C2", "titre": "VLAN et trunk", "statut": "a_faire", "ordre": 6},
+      {"id": "C2", "titre": "VLAN et trunk", "statut": "fait", "date": "28/12/2026", "mode": "guidé (découverte guidée)", "fiche": "fiches/C2.pdf"},
       {"id": "C3", "titre": "Routage inter-VLAN + relais DHCP", "statut": "a_faire", "ordre": 7},
       {"id": "C4", "titre": "Sauvegarde de config vers FTP", "statut": "a_faire", "ordre": 8},
       {"id": "C5", "titre": "Port-security", "statut": "a_faire", "ordre": 9},
