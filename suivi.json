@@ -1,5 +1,5 @@
 {
-  "maj": "01/01/2027",
+  "maj": "02/01/2027",
   "note": "Tour complet en guidé, puis autonomie à partir de janvier. Un drill est validé après 2 réussites solo de suite, sans aide, dans le temps cible.",
   "tour": [
     {"phase": "Windows / Active Directory", "items": [
@@ -29,7 +29,7 @@
       {"id": "C3", "titre": "Routage inter-VLAN + relais DHCP", "statut": "fait", "date": "29/12/2026", "mode": "guidé (découverte guidée)", "fiche": "fiches/C3.pdf"},
       {"id": "C4", "titre": "Sauvegarde de config vers FTP", "statut": "fait", "date": "31/12/2026", "mode": "guidé (découverte guidée)", "fiche": "fiches/C4.pdf"},
       {"id": "C5", "titre": "Port-security", "statut": "fait", "date": "01/01/2027", "mode": "guidé (découverte guidée)", "fiche": "fiches/C5.pdf"},
-      {"id": "C6", "titre": "Incident « mauvais VLAN » (client joué)", "statut": "a_faire", "ordre": 10},
+      {"id": "C6", "titre": "Incident « mauvais VLAN » (client joué)", "statut": "fait", "date": "02/01/2027", "mode": "guidé (découverte guidée)", "fiche": "fiches/C6.pdf"},
       {"id": "C7", "titre": "Incident réseau couche par couche (client joué)", "statut": "a_faire", "ordre": 11},
       {"id": "C8", "titre": "Wi-Fi WPA2", "statut": "a_faire", "ordre": 12},
       {"id": "C9", "titre": "Portail captif pfSense", "statut": "a_faire", "ordre": 13}
